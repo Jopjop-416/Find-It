@@ -10,7 +10,7 @@ import { ReportFoundForm } from './components/ReportFoundForm';
 import { ItemGallery } from './components/ItemGallery';
 import { ContactInfo } from './components/ContactInfo';
 import { NotificationCenter } from './components/NotificationCenter';
-import { ImageWithFallback } from './components/figma/ImageWithFallback';
+import { ImageWithFallback } from './components/sigma/ImageWithFallback';
 import foundItLogo from 'figma:asset/6e20ff767bc819bcb65b83fac10d99d01f0c4fd8.png';
 
 const mockItemsData = [

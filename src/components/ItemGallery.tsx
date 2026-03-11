@@ -18,7 +18,7 @@ import {
   Filter,
   X,
 } from "lucide-react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { ImageWithFallback } from "./sigma/ImageWithFallback";
 import {
   Dialog,
   DialogContent,
