@@ -3,6 +3,7 @@ import { Card, CardContent } from "./ui/card";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Badge } from "./ui/badge";
+import { Skeleton } from "./ui/skeleton";
 import {
   Select,
   SelectContent,
@@ -31,11 +32,13 @@ import {
 interface ItemGalleryProps {
   items: any[];
   onUpdateStatus: (id: number, status: string) => void;
+  isLoading?: boolean;
 }
 
 export function ItemGallery({
   items,
   onUpdateStatus,
+  isLoading = false,
 }: ItemGalleryProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
@@ -220,7 +223,31 @@ export function ItemGallery({
 
       {/* Items Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-[repeat(5,minmax(0,1fr))] gap-3">
-        {filteredItems.map((item) => (
+        {/* Loading Skeleton */}
+        {isLoading && (
+          <>
+            {[1, 2, 3, 4, 5].map((i) => (
+              <Card key={`skeleton-${i}`} className="overflow-hidden">
+                <div className="relative h-48">
+                  <Skeleton className="w-full h-full" />
+                </div>
+                <CardContent className="p-4 pt-1">
+                  <Skeleton className="h-5 w-3/4 mb-2" />
+                  <Skeleton className="h-3 w-full mb-1" />
+                  <Skeleton className="h-3 w-5/6 mb-3" />
+                  <div className="space-y-1.5 mb-3">
+                    <Skeleton className="h-3 w-3/5" />
+                    <Skeleton className="h-3 w-1/2" />
+                  </div>
+                  <Skeleton className="h-6 w-20" />
+                </CardContent>
+              </Card>
+            ))}
+          </>
+        )}
+
+        {/* Items */}
+        {!isLoading && filteredItems.map((item) => (
           <Dialog key={item.id}>
             <DialogTrigger className="text-left w-full">
               <Card className="cursor-pointer overflow-hidden transition-all duration-500 ease-in-out hover:-translate-y-1">
@@ -417,7 +444,7 @@ export function ItemGallery({
         ))}
       </div>
 
-      {filteredItems.length === 0 && (
+      {filteredItems.length === 0 && !isLoading && (
         <Card>
           <CardContent className="p-12 text-center">
             <Filter className="w-12 h-12 text-muted-foreground mx-auto mb-4" />

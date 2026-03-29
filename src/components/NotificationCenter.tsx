@@ -15,9 +15,10 @@ interface Notification {
 interface NotificationCenterProps {
   notifications: Notification[];
   onMarkAsRead: (id: number) => void;
+  onDelete: (id: number) => void;
 }
 
-export function NotificationCenter({ notifications, onMarkAsRead }: NotificationCenterProps) {
+export function NotificationCenter({ notifications, onMarkAsRead, onDelete }: NotificationCenterProps) {
   const unreadNotifications = notifications.filter(n => !n.read);
   const readNotifications = notifications.filter(n => n.read);
 
@@ -169,7 +170,11 @@ export function NotificationCenter({ notifications, onMarkAsRead }: Notification
                       <p className="text-sm text-muted-foreground">{notification.message}</p>
                     </div>
                   </div>
-                  <Button variant="ghost" size="sm">
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    onClick={() => onDelete(notification.id)}
+                  >
                     <Trash2 className="w-4 h-4" />
                   </Button>
                 </div>

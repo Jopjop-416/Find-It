@@ -183,10 +183,10 @@ export function ReportFoundForm({ onSubmit }: ReportFoundFormProps) {
               <Label htmlFor="contact">Kontak Pelapor *</Label>
               <Input
                 id="contact"
-                type="email"
+                type="tel"
                 value={formData.contact}
                 onChange={(e) => setFormData(prev => ({ ...prev, contact: e.target.value }))}
-                placeholder="Email atau nomor WhatsApp"
+                placeholder="Nomer telefon"
                 required
               />
               <p className="text-xs text-muted-foreground">

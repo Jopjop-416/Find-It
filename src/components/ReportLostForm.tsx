@@ -183,10 +183,10 @@ export function ReportLostForm({ onSubmit }: ReportLostFormProps) {
               <Label htmlFor="contact">Kontak yang Dapat Dihubungi *</Label>
               <Input
                 id="contact"
-                type="email"
+                type="tel"
                 value={formData.contact}
                 onChange={(e) => setFormData(prev => ({ ...prev, contact: e.target.value }))}
-                placeholder="Email atau nomor WhatsApp"
+                placeholder="Nomer telefon"
                 required
               />
             </div>

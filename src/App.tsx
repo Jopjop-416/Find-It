@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, Plus, Bell, Home, FileText, Camera, Contact, Menu, X } from 'lucide-react';
 import { Button } from './components/ui/button';
 import { Card } from './components/ui/card';
@@ -12,6 +12,8 @@ import { ContactInfo } from './components/ContactInfo';
 import { NotificationCenter } from './components/NotificationCenter';
 import { ImageWithFallback } from './components/sigma/ImageWithFallback';
 import foundItLogo from 'figma:asset/6e20ff767bc819bcb65b83fac10d99d01f0c4fd8.png';
+import { supabase } from './lib/supabase';
+import { fetchNotifications, updateNotificationAsRead, createNotification, deleteNotification } from './services/notificationsServices';
 
 const mockItemsData = [
     {
@@ -131,40 +133,189 @@ const mockNotifications = [
 
 export default function App() {
   const [currentView, setCurrentView] = useState('dashboard');
-  const [items, setItems] = useState(mockItemsData);
+  const [items, setItems] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [notifications, setNotifications] = useState(mockNotifications);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const addItem = (newItem: any) => {
-    const item = {
+  const addItem = async (newItem: any) => {
+    if (!supabase) {
+      // Fallback to mock
+      const maxId = items.length > 0 ? Math.max(...items.map(item => item.id || 0)) : 0;
+      const itemToInsert = {
+        ...newItem,
+        id: maxId + 1,
+        date: new Date().toISOString().split('T')[0],
+        status: newItem.type === 'lost' ? 'active' : 'available'
+      };
+      setItems([itemToInsert, ...items]);
+      const notification = {
+        id: Date.now(),
+        message: `Laporan ${newItem.type === 'lost' ? 'kehilangan' : 'penemuan'} berhasil disubmit (mock)`,
+        type: 'success',
+        date: new Date().toISOString().split('T')[0],
+        read: false
+      };
+      setNotifications(prev => [notification, ...prev]);
+      return;
+    }
+
+    const itemToInsert = {
       ...newItem,
-      id: Date.now(),
       date: new Date().toISOString().split('T')[0],
       status: newItem.type === 'lost' ? 'active' : 'available'
     };
-    setItems([item, ...items]);
-    
-    // Add notification for successful submission
-    const notification = {
-      id: Date.now(),
-      message: `Laporan ${newItem.type === 'lost' ? 'kehilangan' : 'penemuan'} berhasil disubmit`,
-      type: 'success',
-      date: new Date().toISOString().split('T')[0],
-      read: false
-    };
-    setNotifications([notification, ...notifications]);
+    try {
+      const { data, error } = await supabase
+        .from('items')
+        .insert([itemToInsert])
+        .select();
+
+      if (error) {
+        console.error('Supabase insert error:', error);
+        setError(error.message);
+        // Fallback to mock
+        const maxId = items.length > 0 ? Math.max(...items.map(item => item.id || 0)) : 0;
+        const fallbackItem = { ...itemToInsert, id: maxId + 1 };
+        setItems(prev => [fallbackItem, ...prev]);
+      } else if (data && data.length > 0) {
+        setItems(prev => [data[0], ...prev]);
+        // Add notification for successful submission
+        const newNotifData = {
+          message: `Laporan ${newItem.type === 'lost' ? 'kehilangan' : 'penemuan'} berhasil disubmit`,
+          type: 'success',
+          date: new Date().toISOString().split('T')[0],
+          read: false
+        };
+
+        try {
+          const addedNotif = await createNotification(newNotifData);
+          if (addedNotif && addedNotif.length > 0) {
+            setNotifications(prev => [addedNotif[0], ...prev]);
+          }
+        } catch (notifErr) {
+          console.error('Failed to save notification to DB:', notifErr);
+          // Fallback jika gagal simpan ke DB
+          setNotifications(prev => [{...newNotifData, id: Date.now()}, ...prev]);
+        }
+      }
+
+    } catch (err) {
+      console.error('Add item error:', err);
+      setError('Failed to add item');
+      // Fallback
+      const maxId = items.length > 0 ? Math.max(...items.map(item => item.id || 0)) : 0;
+      const fallbackItem = { ...itemToInsert, id: maxId + 1 };
+      setItems(prev => [fallbackItem, ...prev]);
+    }
   };
 
-  const updateItemStatus = (id: number, status: string) => {
-    setItems(items.map(item => 
-      item.id === id ? { ...item, status } : item
-    ));
+  const updateItemStatus = async (id: number, status: string) => {
+    if (!supabase) {
+      // Fallback to local update
+      setItems(items.map(item => 
+        item.id === id ? { ...item, status } : item
+      ));
+      return;
+    }
+
+    try {
+      const { error } = await supabase
+        .from('items')
+        .update({ status })
+        .eq('id', id);
+
+      if (error) {
+        console.error('Supabase update error:', error);
+        setError(error.message);
+      } else {
+        // Only update local state if DB update succeeded
+        setItems(items.map(item => 
+          item.id === id ? { ...item, status } : item
+        ));
+      }
+    } catch (err) {
+      console.error('Update status error:', err);
+      setError('Failed to update status');
+    }
   };
 
-  const markNotificationAsRead = (id: number) => {
-    setNotifications(notifications.map(notif => 
+  const markNotificationAsRead = async (id: number) => {
+    setNotifications(prev => prev.map(notif =>
       notif.id === id ? { ...notif, read: true } : notif
     ));
+
+    if (supabase) {
+      try {
+        await updateNotificationAsRead(id);
+      } catch (err) {
+        console.error('Failed to update notification status:', err);
+      }
+    }
+  };
+
+  const deleteNotificationHandler = async (id: number) => {
+    setNotifications(prev => prev.filter(notif => notif.id !== id));
+
+    if (supabase) {
+      try {
+        await deleteNotification(id);
+      } catch (err) {
+        console.error('Failed to delete notification:', err);
+      }
+    }
+  };
+
+  useEffect(() => {
+    fetchItems();
+    loadNotifications();
+  }, []);
+
+  const loadNotifications = async () => {
+    if (!supabase) return;
+    try {
+      const data = await fetchNotifications();
+      if (data) setNotifications(data);
+    } catch (err) {
+      console.error('Failed to load notifications:', err);
+    }
+  };
+
+  const fetchItems = async () => {
+    setIsLoading(true);
+    try {
+      if (!supabase) {
+        // Use mock data
+        setItems(mockItemsData);
+        setIsLoading(false);
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('items')
+        .select('*')
+        .order('id', { ascending: false });
+      
+      if (error) {
+        console.error('Supabase fetch error:', error);
+        setError(error.message);
+        // Fallback to mock
+        setItems(mockItemsData);
+      } else if (data && data.length > 0) {
+        setItems(data);
+      } else {
+        // If database is empty, use mock data
+        setItems(mockItemsData);
+      }
+    } catch (err) {
+      console.error('Fetch items error:', err);
+      setError('Failed to fetch items');
+      // Fallback
+      setItems(mockItemsData);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const unreadCount = notifications.filter(n => !n.read).length;
@@ -174,7 +325,7 @@ export default function App() {
     { id: 'report-lost', label: 'Lapor Hilang', icon: FileText },
     { id: 'report-found', label: 'Lapor Temuan', icon: Plus },
     { id: 'gallery', label: 'Galeri Barang', icon: Camera },
-    { id: 'notifications', label: 'Notifikasi', icon: Bell, badge: unreadCount },
+    { id: 'notifications', label: 'Notifikasi', icon: Bell, badge: unreadCount > 0 ? unreadCount : undefined },
     { id: 'contact', label: 'Kontak', icon: Contact }
   ];
 
@@ -259,6 +410,13 @@ export default function App() {
       </header>
 
       {/* Main Content */}
+      {error && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="rounded-md bg-red-100 border border-red-300 text-red-700 p-4">
+            <strong>Error:</strong> {error}
+          </div>
+        </div>
+      )}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {currentView === 'dashboard' && (
           <Dashboard items={items} onNavigate={setCurrentView} onUpdateStatus={updateItemStatus} />
@@ -273,13 +431,14 @@ export default function App() {
         )}
         
         {currentView === 'gallery' && (
-          <ItemGallery items={items} onUpdateStatus={updateItemStatus} />
+          <ItemGallery items={items} onUpdateStatus={updateItemStatus} isLoading={isLoading} />
         )}
         
         {currentView === 'notifications' && (
           <NotificationCenter 
             notifications={notifications} 
             onMarkAsRead={markNotificationAsRead}
+            onDelete={deleteNotificationHandler}
           />
         )}
         
