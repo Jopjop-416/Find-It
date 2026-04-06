@@ -210,7 +210,6 @@ export function Dashboard({
                       alt={item.title}
                       className="w-full h-full object-cover"
                     />
-                    {/* LOST/FOUND Badge - Top Left */}
                     <Badge
                       variant={
                         item.type === "lost"
@@ -223,7 +222,6 @@ export function Dashboard({
                         ? "Hilang"
                         : "Ditemukan"}
                     </Badge>
-                    {/* Category Badge - Top Right */}
                     <Badge
                       variant="secondary"
                       className="absolute top-3 right-3 bg-white/90 text-gray-800 hover:bg-white text-[10px] px-2 py-0.5"
@@ -257,7 +255,6 @@ export function Dashboard({
                       </div>
                     </div>
 
-                    {/* Status Badge */}
                     <Badge
                       variant={
                         item.status === "active" ||
@@ -395,6 +392,48 @@ export function Dashboard({
           ))}
         </div>
       </div>
+
+      {/* ======================================================== */}
+      {/* BANNER LOGIN & REGISTER DITAMBAHKAN DI SINI */}
+      {/* ======================================================== */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-0 rounded-2xl overflow-hidden shadow-lg mt-12 mb-8">
+        {/* KOTAK KIRI: LOGIN */}
+        <div className="bg-black text-white p-10 sm:p-14 flex flex-col justify-center">
+          <h2 className="text-4xl font-bold mb-6">
+            login <span className="text-orange-500">Sekarang</span>
+          </h2>
+          <p className="mb-10 text-gray-400 leading-relaxed text-sm sm:text-base">
+            Silahkan login terlebih dahulu untuk dapat melaporkan barang hilang atau 
+            menemukan barang yang hilang di lingkungan kampus. Gunakan akun email 
+            kampus Anda (@umm.ac.id).
+          </p>
+          <Button 
+            onClick={() => onNavigate?.('login')} // Mengarahkan ke View Login
+            className="bg-white text-black hover:bg-gray-200 font-bold px-8 py-6 rounded-lg text-lg w-fit"
+          >
+            Login Sekarang
+          </Button>
+        </div>
+
+        {/* KOTAK KANAN: REGISTER */}
+        <div className="bg-orange-600 text-white p-10 sm:p-14 flex flex-col justify-center">
+          <h2 className="text-4xl font-bold mb-6">
+            Belum Punya Akun?
+          </h2>
+          <p className="mb-10 text-orange-100 leading-relaxed text-sm sm:text-base">
+            Jangan khawatir! Daftarkan diri Anda segera untuk mulai menggunakan fitur 
+            lengkap kami dalam membantu sesama warga kampus menemukan barang mereka.
+          </p>
+          <Button 
+            onClick={() => onNavigate?.('register')} // Mengarahkan ke View Register
+            variant="outline"
+            className="bg-black border-none text-white hover:bg-gray-900 hover:text-white font-bold px-8 py-6 rounded-lg text-lg w-fit"
+          >
+            Daftar Akun Baru
+          </Button>
+        </div>
+      </div>
+      {/* ======================================================== */}
 
       {/* Quick Tips */}
       <NewsCarousel />
