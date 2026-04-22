@@ -1,29 +1,10 @@
 import React from "react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import {
-  Calendar,
-  MapPin,
-  User,
-  FileText,
-  Plus,
-  Phone,
-} from "lucide-react";
+import { Calendar, MapPin, User, FileText, Plus, Phone } from "lucide-react";
 import { ImageWithFallback } from "./sigma/ImageWithFallback";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "./ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { NewsCarousel } from "./NewsCarousel";
 import { Footer } from "./Footer";
 import heroImage from "figma:asset/706763380527f5c21ddaccdcfcc1a4edffb8b3f2.png";
@@ -36,148 +17,62 @@ interface DashboardProps {
   onUpdateStatus: (id: number, status: string) => void;
 }
 
-export function Dashboard({
-  items,
-  onNavigate,
-  onUpdateStatus,
-}: DashboardProps) {
-  const lostItems = items.filter(
-    (item) => item.type === "lost",
-  );
-  const foundItems = items.filter(
-    (item) => item.type === "found",
-  );
+export function Dashboard({ items, onNavigate, onUpdateStatus }: DashboardProps) {
+  const lostItems = items.filter((item) => item.type === "lost");
+  const foundItems = items.filter((item) => item.type === "found");
 
   return (
     <div className="space-y-8">
       {/* Hero Section */}
       <div className="grid md:grid-cols-2 gap-0 rounded-lg overflow-hidden min-h-[400px] md:min-h-[500px]">
-        {/* Left Side - Text Content */}
         <div className="bg-black text-white p-8 md:p-12 flex flex-col justify-center">
-          <h1 className="text-4xl font-bold mb-4">
-            Lost &{" "}
-            <span className="text-orange-500">Found</span>
-          </h1>
-          <h2 className="text-xl font-medium mb-6">
-            Universitas Muhammadiyah Malang
-          </h2>
+          <h1 className="text-4xl font-bold mb-4">Lost & <span className="text-orange-500">Found</span></h1>
+          <h2 className="text-xl font-medium mb-6">Universitas Muhammadiyah Malang</h2>
           <p className="text-gray-300 mb-8 text-sm leading-relaxed">
-            Platform digital untuk membantu mahasiswa dan
-            civitas akademika menemukan atau melaporkan barang
-            hilang dan ditemukan di lingkungan kampus.
+            Platform digital untuk membantu mahasiswa dan civitas akademika menemukan atau melaporkan barang hilang dan ditemukan di lingkungan kampus.
           </p>
           <div>
-            <Button
-              variant="outline"
-              className="bg-white text-black hover:bg-gray-300 border-white"
-              onClick={() => onNavigate?.("gallery")}
-            >
+            <Button variant="outline" className="bg-white text-black hover:bg-gray-300 border-white" onClick={() => onNavigate?.("gallery")}>
               View our Gallery
             </Button>
           </div>
         </div>
-
-        {/* Right Side - Image */}
         <div className="relative h-64 md:h-auto">
-          <img
-            src={heroImage}
-            alt="Universitas Muhammadiyah Malang"
-            className="w-full h-full object-cover"
-          />
+          <img src={heroImage} alt="Universitas Muhammadiyah Malang" className="w-full h-full object-cover" />
         </div>
       </div>
 
       {/* Action Cards Section */}
       <div className="space-y-6">
         <div>
-          <h2 className="text-2xl font-semibold mb-2">
-            Lapor Barang Hilang
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            Masukan deksripsi barang yang ingin anda posting
-            ataupun anda laporkan
-          </p>
+          <h2 className="text-2xl font-semibold mb-2">Lapor Barang Hilang</h2>
+          <p className="text-sm text-muted-foreground">Masukan deksripsi barang yang ingin anda posting ataupun anda laporkan</p>
         </div>
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Lapor Hilang Card */}
-          <Card
-            className="overflow-hidden relative h-80 rounded-md cursor-pointer group"
-            onClick={() => onNavigate?.("report-lost")}
-          >
-            <img
-              src={laporHilangImg}
-              alt="Lapor Hilang"
-              className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-            />
-            <div className="absolute top-4 left-4">
-              <div className="bg-white rounded-sm p-2">
-                <FileText className="w-5 h-5 text-black" />
-              </div>
-            </div>
+          <Card className="overflow-hidden relative h-80 rounded-md cursor-pointer group" onClick={() => onNavigate?.("report-lost")}>
+            <img src={laporHilangImg} alt="Lapor Hilang" className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110" />
+            <div className="absolute top-4 left-4"><div className="bg-white rounded-sm p-2"><FileText className="w-5 h-5 text-black" /></div></div>
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-              <div>
-                <h3 className="text-white font-semibold mb-1">
-                  Lapor Kehilangan
-                </h3>
-                <p className="text-white text-sm">
-                  Laporkan barang yang Anda hilangkan di area
-                  kampus
-                </p>
-              </div>
+              <div><h3 className="text-white font-semibold mb-1">Lapor Kehilangan</h3><p className="text-white text-sm">Laporkan barang yang Anda hilangkan di area kampus</p></div>
             </div>
           </Card>
-
-          {/* Lapor Temuan Card */}
-          <Card
-            className="overflow-hidden relative h-80 rounded-md cursor-pointer group"
-            onClick={() => onNavigate?.("report-found")}
-          >
-            <img
-              src={laporTemuanImg}
-              alt="Lapor Temuan"
-              className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-            />
-            <div className="absolute top-4 left-4">
-              <div className="bg-white rounded-sm p-2">
-                <Plus className="w-5 h-5 text-black" />
-              </div>
-            </div>
+          <Card className="overflow-hidden relative h-80 rounded-md cursor-pointer group" onClick={() => onNavigate?.("report-found")}>
+            <img src={laporTemuanImg} alt="Lapor Temuan" className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110" />
+            <div className="absolute top-4 left-4"><div className="bg-white rounded-sm p-2"><Plus className="w-5 h-5 text-black" /></div></div>
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-              <div>
-                <h3 className="text-white font-semibold mb-1">
-                  Lapor Penemuan
-                </h3>
-                <p className="text-white text-xs">
-                  Laporkan barang temuan yang Anda temukan di
-                  kampus
-                </p>
-              </div>
+              <div><h3 className="text-white font-semibold mb-1">Lapor Penemuan</h3><p className="text-white text-xs">Laporkan barang temuan yang Anda temukan di kampus</p></div>
             </div>
           </Card>
-
-          {/* Kontak Card */}
           <Card className="overflow-hidden h-80 rounded-md border-red-200 bg-red-50">
             <CardContent className="p-6 h-full flex flex-col justify-between">
               <div className="flex items-start space-x-3">
-                <div className="p-2 rounded-lg bg-red-100 ">
-                  <Phone className="w-5 h-5 text-red-600" />
-                </div>
+                <div className="p-2 rounded-lg bg-red-100 "><Phone className="w-5 h-5 text-red-600" /></div>
                 <div className="flex-1">
-                  <h3 className="text-red-800 font-semibold mb-1">
-                    Lapor Kehilangan Darurat
-                  </h3>
-                  <p className="text-red-700 text-xs">
-                    Untuk barang penting seperti KTM, SIM, atau
-                    dokumen
-                  </p>
+                  <h3 className="text-red-800 font-semibold mb-1">Lapor Kehilangan Darurat</h3>
+                  <p className="text-red-700 text-xs">Untuk barang penting seperti KTM, SIM, atau dokumen</p>
                 </div>
               </div>
-              <Button
-                onClick={() => onNavigate?.("contact")}
-                className="hover:bg-red-700 text-xs px-3 py-1.5 h-auto rounded-sm w-full"
-                variant="destructive"
-              >
+              <Button onClick={() => onNavigate?.("contact")} className="hover:bg-red-700 text-xs px-3 py-1.5 h-auto rounded-sm w-full" variant="destructive">
                 Hubungi Security
               </Button>
             </CardContent>
@@ -188,205 +83,65 @@ export function Dashboard({
       {/* Recent Reports */}
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-semibold">
-            Laporan Terbaru
-          </h2>
-          <button
-            onClick={() => onNavigate?.("gallery")}
-            className="text-orange-600 hover:text-orange-700 font-medium text-sm hover:underline"
-          >
-            Lihat Lainnya
-          </button>
+          <h2 className="text-2xl font-semibold">Laporan Terbaru</h2>
+          <button onClick={() => onNavigate?.("gallery")} className="text-orange-600 hover:text-orange-700 font-medium text-sm hover:underline">Lihat Lainnya</button>
         </div>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-[repeat(5,minmax(0,1fr))] gap-3">
           {items.map((item) => (
             <Dialog key={item.id}>
               <DialogTrigger className="text-left w-full">
                 <Card className="cursor-pointer overflow-hidden transition-all duration-500 ease-in-out hover:-translate-y-1">
                   <div className="relative h-48">
-                    <ImageWithFallback
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover"
-                    />
-                    {/* LOST/FOUND Badge - Top Left */}
-                    <Badge
-                      variant={
-                        item.type === "lost"
-                          ? "destructive"
-                          : "default"
-                      }
-                      className="absolute top-3 left-3 font-medium text-[10px] px-2 py-0.5"
-                    >
-                      {item.type === "lost"
-                        ? "Hilang"
-                        : "Ditemukan"}
-                    </Badge>
-                    {/* Category Badge - Top Right */}
-                    <Badge
-                      variant="secondary"
-                      className="absolute top-3 right-3 bg-white/90 text-gray-800 hover:bg-white text-[10px] px-2 py-0.5"
-                    >
-                      {item.category}
-                    </Badge>
+                    <ImageWithFallback src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                    <Badge variant={item.type === "lost" ? "destructive" : "default"} className="absolute top-3 left-3 font-medium text-[10px] px-2 py-0.5">{item.type === "lost" ? "Hilang" : "Ditemukan"}</Badge>
+                    <Badge variant="secondary" className="absolute top-3 right-3 bg-white/90 text-gray-800 hover:bg-white text-[10px] px-2 py-0.5">{item.category}</Badge>
                   </div>
-
                   <CardContent className="p-4 pt-1">
-                    <h3 className="font-semibold mb-2 text-base line-clamp-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-muted-foreground mb-3 line-clamp-2">
-                      {item.description}
-                    </p>
-
+                    <h3 className="font-semibold mb-2 text-base line-clamp-1">{item.title}</h3>
+                    <p className="text-xs text-muted-foreground mb-3 line-clamp-2">{item.description}</p>
                     <div className="space-y-1.5 mb-3">
-                      <div className="flex items-center text-xs text-muted-foreground">
-                        <MapPin className="w-3.5 h-3.5 mr-1.5 text-orange-500" />
-                        {item.location}
-                      </div>
-                      <div className="flex items-center text-xs text-muted-foreground">
-                        <Calendar className="w-3.5 h-3.5 mr-1.5 text-orange-500" />
-                        {new Date(
-                          item.date,
-                        ).toLocaleDateString("id-ID", {
-                          year: "numeric",
-                          month: "2-digit",
-                          day: "2-digit",
-                        })}
-                      </div>
+                      <div className="flex items-center text-xs text-muted-foreground"><MapPin className="w-3.5 h-3.5 mr-1.5 text-orange-500" />{item.location}</div>
+                      <div className="flex items-center text-xs text-muted-foreground"><Calendar className="w-3.5 h-3.5 mr-1.5 text-orange-500" />{new Date(item.date).toLocaleDateString("id-ID")}</div>
                     </div>
-
-                    {/* Status Badge */}
-                    <Badge
-                      variant={
-                        item.status === "active" ||
-                        item.status === "available"
-                          ? "outline"
-                          : "secondary"
-                      }
-                      className="text-xs"
-                    >
-                      {item.status === "active" &&
-                        "Masih Dicari"}
-                      {item.status === "available" &&
-                        "Tersedia"}
-                      {item.status === "returned" &&
-                        "Sudah Kembali"}
-                      {item.status === "claimed" &&
-                        "Sudah Diambil"}
+                    <Badge variant={item.status === "active" || item.status === "available" ? "outline" : "secondary"} className="text-xs">
+                      {item.status === "active" && "Masih Dicari"}
+                      {item.status === "available" && "Tersedia"}
+                      {item.status === "returned" && "Sudah Kembali"}
+                      {item.status === "claimed" && "Sudah Diambil"}
                     </Badge>
                   </CardContent>
                 </Card>
               </DialogTrigger>
-
               <DialogContent className="max-w-2xl">
                 <DialogHeader>
                   <DialogTitle>{item.title}</DialogTitle>
-                  <DialogDescription>
-                    Detail lengkap tentang barang{" "}
-                    {item.type === "lost"
-                      ? "hilang"
-                      : "ditemukan"}
-                    .
-                  </DialogDescription>
+                  <DialogDescription>Detail lengkap tentang barang {item.type === "lost" ? "hilang" : "ditemukan"}.</DialogDescription>
                 </DialogHeader>
-
                 <div className="space-y-4">
-                  <div className="relative h-64">
-                    <ImageWithFallback
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover rounded-lg"
-                    />
-                  </div>
-
+                  <div className="relative h-64"><ImageWithFallback src={item.image} alt={item.title} className="w-full h-full object-cover rounded-lg" /></div>
                   <div className="flex flex-wrap gap-2">
-                    <Badge
-                      variant={
-                        item.type === "lost"
-                          ? "destructive"
-                          : "default"
-                      }
-                    >
-                      {item.type === "lost"
-                        ? "Barang Hilang"
-                        : "Barang Ditemukan"}
-                    </Badge>
-                    <Badge variant="secondary">
-                      {item.category}
-                    </Badge>
+                    <Badge variant={item.type === "lost" ? "destructive" : "default"}>{item.type === "lost" ? "Barang Hilang" : "Barang Ditemukan"}</Badge>
+                    <Badge variant="secondary">{item.category}</Badge>
                     <Badge variant="outline">
-                      {item.status === "active" &&
-                        "Masih Dicari"}
-                      {item.status === "available" &&
-                        "Tersedia"}
-                      {item.status === "returned" &&
-                        "Sudah Kembali"}
-                      {item.status === "claimed" &&
-                        "Sudah Diambil"}
+                      {item.status === "active" && "Masih Dicari"}
+                      {item.status === "available" && "Tersedia"}
+                      {item.status === "returned" && "Sudah Kembali"}
+                      {item.status === "claimed" && "Sudah Diambil"}
                     </Badge>
                   </div>
-
                   <div className="space-y-3">
-                    <div>
-                      <h4 className="font-semibold mb-1">
-                        Deskripsi:
-                      </h4>
-                      <p className="text-sm text-muted-foreground">
-                        {item.description}
-                      </p>
-                    </div>
-
+                    <div><h4 className="font-semibold mb-1">Deskripsi:</h4><p className="text-sm text-muted-foreground">{item.description}</p></div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                      <div className="flex items-center">
-                        <MapPin className="w-4 h-4 mr-2 text-muted-foreground" />
-                        <span>{item.location}</span>
-                      </div>
-                      <div className="flex items-center">
-                        <Calendar className="w-4 h-4 mr-2 text-muted-foreground" />
-                        <span>
-                          {new Date(
-                            item.date,
-                          ).toLocaleDateString("id-ID")}
-                        </span>
-                      </div>
-                      <div className="flex items-center">
-                        <User className="w-4 h-4 mr-2 text-muted-foreground" />
-                        <span>{item.contact}</span>
-                      </div>
+                      <div className="flex items-center"><MapPin className="w-4 h-4 mr-2 text-muted-foreground" /><span>{item.location}</span></div>
+                      <div className="flex items-center"><Calendar className="w-4 h-4 mr-2 text-muted-foreground" /><span>{new Date(item.date).toLocaleDateString("id-ID")}</span></div>
+                      <div className="flex items-center"><User className="w-4 h-4 mr-2 text-muted-foreground" /><span>{item.contact}</span></div>
                     </div>
                   </div>
-
-                  {(item.status === "active" ||
-                    item.status === "available") && (
+                  {(item.status === "active" || item.status === "available") && (
                     <div className="flex gap-2 pt-4 border-t">
-                      {item.type === "lost" && (
-                        <Button
-                          onClick={() =>
-                            onUpdateStatus(item.id, "returned")
-                          }
-                          className="flex-1"
-                        >
-                          Tandai Sudah Ditemukan
-                        </Button>
-                      )}
-                      {item.type === "found" && (
-                        <Button
-                          onClick={() =>
-                            onUpdateStatus(item.id, "claimed")
-                          }
-                          className="flex-1"
-                        >
-                          Tandai Sudah Diambil
-                        </Button>
-                      )}
-                      <Button
-                        variant="outline"
-                        className="flex-1"
-                      >
-                        Hubungi Pelapor
-                      </Button>
+                      {item.type === "lost" && <Button onClick={() => onUpdateStatus(item.id, "returned")} className="flex-1">Tandai Sudah Ditemukan</Button>}
+                      {item.type === "found" && <Button onClick={() => onUpdateStatus(item.id, "claimed")} className="flex-1">Tandai Sudah Diambil</Button>}
+                      <Button variant="outline" className="flex-1">Hubungi Pelapor</Button>
                     </div>
                   )}
                 </div>
@@ -396,7 +151,6 @@ export function Dashboard({
         </div>
       </div>
 
-      {/* Quick Tips */}
       <NewsCarousel />
       <Footer />
     </div>

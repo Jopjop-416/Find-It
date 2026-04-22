@@ -193,12 +193,13 @@ export function NewsCarousel() {
             kampus Anda (@umm.ac.id).
           </p>
 
-          <a
-            href="/login"
+          {/* PERUBAHAN: MENGIRIM SINYAL KE APP.TSX SAAT DIKLIK */}
+          <button
+            onClick={() => window.dispatchEvent(new Event('go-login'))}
             className="mt-auto w-fit text-xs inline-block bg-white text-black px-6 py-3 rounded-lg font-medium hover:bg-gray-300 transition-colors"
           >
             Login Sekarang
-          </a>
+          </button>
         </div>
 
         {/* Sign Up Card (Pengganti Image Card - Warna Oranye) */}
@@ -213,12 +214,13 @@ export function NewsCarousel() {
             sesama warga kampus menemukan barang mereka.
           </p>
 
-          <a
-            href="/signup"
+          {/* PERUBAHAN: MENGIRIM SINYAL KE APP.TSX SAAT DIKLIK */}
+          <button
+            onClick={() => window.dispatchEvent(new Event('go-register'))}
             className="mt-auto w-fit text-xs inline-block bg-black text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors shadow-lg"
           >
             Daftar Akun Baru
-          </a>
+          </button>
         </div>
       </div>
     </div>
